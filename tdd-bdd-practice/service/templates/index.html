@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book REST API Service</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1 class="text-center mt-4">Book REST API Service</h1>
+                <hr>
+            </div>
+        </div>
+
+        <!-- Flash Messages -->
+        <div class="row">
+            <div class="col-md-12">
+                <div id="flash_message" class="alert alert-info" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- Book Form -->
+        <div class="row">
+            <div class="col-md-6">
+                <h3>Book Details</h3>
+                <form id="book_form">
+                    <div class="form-group">
+                        <label for="book_id">ID:</label>
+                        <input type="text" class="form-control" id="book_id" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="book_title">Title:</label>
+                        <input type="text" class="form-control" id="book_title" placeholder="Enter book title">
+                    </div>
+                    <div class="form-group">
+                        <label for="book_author">Author:</label>
+                        <input type="text" class="form-control" id="book_author" placeholder="Enter author name">
+                    </div>
+                    <div class="form-group">
+                        <label for="book_isbn">ISBN:</label>
+                        <input type="text" class="form-control" id="book_isbn" placeholder="Enter ISBN">
+                    </div>
+                    <div class="form-group">
+                        <label for="book_category">Category:</label>
+                        <select class="form-control" id="book_category">
+                            <option value="">Select Category</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Mystery">Mystery</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="book_available">Available:</label>
+                        <select class="form-control" id="book_available">
+                            <option value="">Select Availability</option>
+                            <option value="True">True</option>
+                            <option value="False">False</option>
+                        </select>
+                    </div>
+                    <button type="button" id="create-btn" class="btn btn-success">Create</button>
+                    <button type="button" id="update-btn" class="btn btn-primary">Update</button>
+                    <button type="button" id="retrieve-btn" class="btn btn-info">Retrieve</button>
+                    <button type="button" id="delete-btn" class="btn btn-danger">Delete</button>
+                    <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+                    <button type="button" id="search-btn" class="btn btn-warning">Search</button>
+                </form>
+            </div>
+
+            <!-- Search Results -->
+            <div class="col-md-6">
+                <h3>Search Results</h3>
+                <div id="search_results" class="border p-3" style="min-height: 400px; max-height: 500px; overflow-y: auto;">
+                    <!-- Results will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="{{ url_for('static', filename='js/rest_api.js') }}"></script>
+</body>
+</html>
